@@ -14,12 +14,16 @@ async function check(files, chromium, launchOptions = {}) {
       const page = await browser.newPage({viewport:{width,height:768}});
       const guide = origin + '/zion-app-network/field-visit-handoff-2026' + (suffix && '-' + suffix) + '.html#checklist-title';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
+      const workload = origin + '/dispatch-window-optimizer/' + (suffix ? filename(suffix) : '') + '#window-estimate';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
+        }
+        if (u.href === workload.split('#')[0]) {
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="window-estimate" tabindex="-1">Workload fixture</h1></main></html>'});
         }
         if (u.href === guide.split('#')[0] || u.href === directory) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="checklist-title">Reference fixture</h1></main></html>'});
@@ -57,6 +61,16 @@ async function check(files, chromium, launchOptions = {}) {
       await page.goBack();
       await page.locator('#visit-checklist').press('Enter');
       await page.waitForURL(guide);
+      await page.goBack();
+      const windowLink = page.locator('#dispatch-window-link');
+      assert.equal(await windowLink.getAttribute('hreflang'),lang);
+      assert.equal(await windowLink.getAttribute('lang'),lang);
+      assert.equal(await windowLink.getAttribute('href'),workload);
+      await windowLink.locator('xpath=../preceding-sibling::li[1]/a').press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'dispatch-window-link');
+      await Promise.all([page.waitForURL(workload),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.waitForFunction(() => document.activeElement?.id === 'window-estimate');
       await page.goBack();
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');

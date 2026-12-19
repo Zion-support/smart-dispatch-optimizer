@@ -15,7 +15,8 @@
         "Read this guide in another language",
         "Related field service resources",
         "Source on GitHub"
-      ]
+      ],
+      "windowLabel": "Dispatch Window Optimizer: estimate weekly workload for a proposed window"
     },
     "pt-BR": {
       "route": "pt-br",
@@ -32,7 +33,8 @@
         "Leia este guia em outro idioma",
         "Recursos relacionados para serviços de campo",
         "Código-fonte no GitHub"
-      ]
+      ],
+      "windowLabel": "Dispatch Window Optimizer: estime a carga semanal para a janela proposta"
     },
     "es": {
       "route": "es",
@@ -49,7 +51,8 @@
         "Lea esta guía en otro idioma",
         "Recursos relacionados para servicios de campo",
         "Código fuente en GitHub"
-      ]
+      ],
+      "windowLabel": "Dispatch Window Optimizer: estime la carga semanal para la franja propuesta"
     },
     "fr": {
       "route": "fr",
@@ -66,7 +69,8 @@
         "Lire ce guide dans une autre langue",
         "Ressources connexes pour les interventions sur site",
         "Code source sur GitHub"
-      ]
+      ],
+      "windowLabel": "Dispatch Window Optimizer : estimer la charge hebdomadaire pour le créneau proposé"
     },
     "de": {
       "route": "de",
@@ -83,7 +87,8 @@
         "Diesen Leitfaden in einer anderen Sprache lesen",
         "Weitere Ressourcen für den Außendienst",
         "Quellcode auf GitHub"
-      ]
+      ],
+      "windowLabel": "Dispatch Window Optimizer: wöchentliche Auslastung für das geplante Zeitfenster schätzen"
     }
   },
   "links": [

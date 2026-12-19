@@ -16,7 +16,9 @@ function render(lang, loc) {
     '<link rel="alternate" hreflang="' + l + '" href="' + base + slug(x) + '">');
   const nav = Object.entries(data.locales).map(([l,x]) => '<li><a href="./' + slug(x) + '" lang="' + l + '" hreflang="' + l + '"' +
     (l === lang ? ' aria-current="page"' : '') + '>' + escape(x.language) + '</a></li>');
-  const related = data.links.map(([url,label]) => '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>');
+  const related = data.links.map(([url,label]) => url === 'https://zion-support.github.io/dispatch-window-optimizer/'
+    ? '<li><a id="dispatch-window-link" href="' + host + '/dispatch-window-optimizer/' + slug(loc) + '#window-estimate" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.windowLabel) + '</a></li>'
+    : '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>');
   return [
     '<!doctype html>', '<html lang="' + lang + '">', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',

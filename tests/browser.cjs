@@ -29,7 +29,12 @@ async function check(files, chromium, launchOptions = {}) {
       const response = await page.goto(href(suffix) + '#dispatch-example');
       assert.equal(response.status(),200);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      assert.equal(await page.locator(':focus').getAttribute('id'),'dispatch-example');
+      // Verify native fragment behavior; never call focus() to make this pass.
+      const heading = page.locator('#dispatch-example');
+      assert.equal(await heading.getAttribute('tabindex'),'-1');
+      await page.waitForFunction(() => document.activeElement?.id === 'dispatch-example');
+      assert.equal(await heading.evaluate(el => el === el.ownerDocument.activeElement),true);
+      console.log(lang+' '+width+'px: native fragment focus OK (no programmatic focus)');
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),href(suffix));
       assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),true);

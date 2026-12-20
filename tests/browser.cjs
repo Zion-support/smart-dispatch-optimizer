@@ -15,12 +15,16 @@ async function check(files, chromium, launchOptions = {}) {
       const guide = origin + '/zion-app-network/field-visit-handoff-2026' + (suffix && '-' + suffix) + '.html#checklist-title';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const workload = origin + '/dispatch-window-optimizer/' + (suffix ? filename(suffix) : '') + '#window-estimate';
+      const triage = origin + '/ticket-triage-ai/' + (suffix ? filename(suffix) : '') + '#triage-example';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
+        }
+        if (u.href === triage.split('#')[0]) {
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="triage-example" tabindex="-1">Triage fixture</h1></main></html>'});
         }
         if (u.href === workload.split('#')[0]) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="window-estimate" tabindex="-1">Workload fixture</h1></main></html>'});
@@ -57,7 +61,16 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
       assert.equal(await page.locator(':focus').getAttribute('href'),directory);
-      await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'triage-scope-link');
+      assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator(':focus').getAttribute('href'),triage);
+      await Promise.all([page.waitForURL(triage),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.waitForFunction(() => document.activeElement?.id === 'triage-example');
+      console.log(lang+' '+width+'px: checklist, directory, triage Tab order and native target focus OK');
+      await page.goBack();
+      await Promise.all([page.waitForURL(directory),page.locator('#directory-return').press('Enter')]);
       await page.goBack();
       await page.locator('#visit-checklist').press('Enter');
       await page.waitForURL(guide);

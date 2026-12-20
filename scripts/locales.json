@@ -16,7 +16,8 @@
         "Related field service resources",
         "Source on GitHub"
       ],
-      "windowLabel": "Dispatch Window Optimizer: estimate weekly workload for a proposed window"
+      "windowLabel": "Dispatch Window Optimizer: estimate weekly workload for a proposed window",
+      "triageLabel": "If the ticket scope is unclear, see how to confirm the asset and impact before planning the visit"
     },
     "pt-BR": {
       "route": "pt-br",
@@ -34,7 +35,8 @@
         "Recursos relacionados para serviços de campo",
         "Código-fonte no GitHub"
       ],
-      "windowLabel": "Dispatch Window Optimizer: estime a carga semanal para a janela proposta"
+      "windowLabel": "Dispatch Window Optimizer: estime a carga semanal para a janela proposta",
+      "triageLabel": "Se o escopo do chamado não estiver claro, veja como confirmar o ativo e o impacto antes de planejar a visita"
     },
     "es": {
       "route": "es",
@@ -52,7 +54,8 @@
         "Recursos relacionados para servicios de campo",
         "Código fuente en GitHub"
       ],
-      "windowLabel": "Dispatch Window Optimizer: estime la carga semanal para la franja propuesta"
+      "windowLabel": "Dispatch Window Optimizer: estime la carga semanal para la franja propuesta",
+      "triageLabel": "Si el alcance del ticket no está claro, consulta cómo confirmar el activo y el impacto antes de planificar la visita"
     },
     "fr": {
       "route": "fr",
@@ -70,7 +73,8 @@
         "Ressources connexes pour les interventions sur site",
         "Code source sur GitHub"
       ],
-      "windowLabel": "Dispatch Window Optimizer : estimer la charge hebdomadaire pour le créneau proposé"
+      "windowLabel": "Dispatch Window Optimizer : estimer la charge hebdomadaire pour le créneau proposé",
+      "triageLabel": "Si le périmètre du ticket n’est pas clair, voyez comment confirmer l’actif et l’impact avant de préparer l’intervention"
     },
     "de": {
       "route": "de",
@@ -88,7 +92,8 @@
         "Weitere Ressourcen für den Außendienst",
         "Quellcode auf GitHub"
       ],
-      "windowLabel": "Dispatch Window Optimizer: wöchentliche Auslastung für das geplante Zeitfenster schätzen"
+      "windowLabel": "Dispatch Window Optimizer: wöchentliche Auslastung für das geplante Zeitfenster schätzen",
+      "triageLabel": "Wenn der Umfang des Tickets unklar ist, lesen Sie, wie Sie das betroffene Gerät und die Auswirkungen vor der Einsatzplanung klären"
     }
   },
   "links": [

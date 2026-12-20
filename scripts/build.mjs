@@ -33,6 +33,7 @@ function render(lang, loc) {
     '<h2 id="dispatch-example" tabindex="-1">' + scenario + '</h2>', '<p>' + text + '</p>',
     '<p class="actions"><a id="visit-checklist" href="' + guide(loc) + '" hreflang="' + lang + '">' + guideLabel + '</a></p>',
     '</section>', '<p class="actions"><a id="directory-return" href="' + directory(loc) + '" hreflang="' + lang + '">' + dirLabel + '</a></p>',
+    '<p class="actions"><a id="triage-scope-link" href="' + host + '/ticket-triage-ai/' + slug(loc) + '#triage-example" hreflang="' + lang + '">' + escape(loc.triageLabel) + '</a></p>',
     '<section><h2>' + resources + '</h2><ul>', ...related, '</ul></section>', '</main>',
     '<footer><a href="' + source + '">' + sourceLabel + '</a> · © 2026 Zion Tech Group</footer>',
     '</body>', '</html>', '',

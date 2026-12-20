@@ -1,6 +1,7 @@
 {
   "locales": {
     "en": {
+      "exampleLanguageLabel": "Read this example in another language",
       "route": "",
       "directory": "en",
       "language": "English",
@@ -20,6 +21,7 @@
       "triageLabel": "If the ticket scope is unclear, see how to confirm the asset and impact before planning the visit"
     },
     "pt-BR": {
+      "exampleLanguageLabel": "Leia este exemplo em outro idioma",
       "route": "pt-br",
       "directory": "pt",
       "language": "Português (Brasil)",
@@ -39,6 +41,7 @@
       "triageLabel": "Se o escopo do chamado não estiver claro, veja como confirmar o ativo e o impacto antes de planejar a visita"
     },
     "es": {
+      "exampleLanguageLabel": "Lee este ejemplo en otro idioma",
       "route": "es",
       "directory": "es",
       "language": "Español",
@@ -58,6 +61,7 @@
       "triageLabel": "Si el alcance del ticket no está claro, consulta cómo confirmar el activo y el impacto antes de planificar la visita"
     },
     "fr": {
+      "exampleLanguageLabel": "Lire cet exemple dans une autre langue",
       "route": "fr",
       "directory": "fr",
       "language": "Français",
@@ -77,6 +81,7 @@
       "triageLabel": "Si le périmètre du ticket n’est pas clair, voyez comment confirmer l’actif et l’impact avant de préparer l’intervention"
     },
     "de": {
+      "exampleLanguageLabel": "Dieses Beispiel in einer anderen Sprache lesen",
       "route": "de",
       "directory": "de",
       "language": "Deutsch",

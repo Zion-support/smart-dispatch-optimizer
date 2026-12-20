@@ -48,9 +48,9 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),true);
       const scenario=await page.locator('.example p').first().innerText();
       assert.match(scenario,/20/); assert.match(scenario,/45/);
-      assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('nav:not(#example-languages) [aria-current="page"]').getAttribute('hreflang'),lang);
       for (const [l,s] of entries) {
-        assert.equal(await page.locator('nav a[hreflang="'+l+'"]').evaluate(e=>e.href),href(s));
+        assert.equal(await page.locator('nav:not(#example-languages) a[hreflang="'+l+'"]').evaluate(e=>e.href),href(s));
         assert.equal(await page.locator('link[rel=alternate][hreflang="'+l+'"]').getAttribute('href'),href(s));
       }
       await page.keyboard.press('Tab');
@@ -86,9 +86,41 @@ async function check(files, chromium, launchOptions = {}) {
       await page.waitForFunction(() => document.activeElement?.id === 'window-estimate');
       await page.goBack();
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
-      await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
+      await page.locator('nav:not(#example-languages) a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
       assert.equal(await page.locator('html').getAttribute('lang'),nextLang);
+      assert.equal(new URL(page.url()).hash,'');
+      const others = entries.filter(([l]) => l !== lang);
+      for (const [i,[targetLang,targetSuffix]] of others.entries()) {
+        // Open the published entry fragment from a different language first, so focus is native.
+        if (new URL(page.url()).pathname === new URL(href(suffix)).pathname) {
+          await page.goto(href(targetSuffix));
+        }
+        await page.goto(href(suffix) + '#dispatch-example');
+        await page.waitForFunction(() => document.activeElement?.id === 'dispatch-example');
+        const exampleNav = page.locator('#example-languages');
+        const exampleTitle = await exampleNav.locator('#example-languages-label').innerText();
+        assert.notEqual(exampleTitle,await page.locator('nav:not(#example-languages)').getAttribute('aria-label'));
+        assert.match(exampleTitle.trim(),/\S/);
+        assert.equal(await exampleNav.getAttribute('aria-labelledby'),'example-languages-label');
+        assert.equal(await exampleNav.locator('a').count(),4);
+        assert.equal(await exampleNav.locator('a[hreflang="'+lang+'"]').count(),0);
+        for (const id of ['visit-checklist','directory-return','triage-scope-link']) {
+          await page.keyboard.press('Tab');
+          assert.equal(await page.locator(':focus').getAttribute('id'),id);
+        }
+        for (let j=0;j<=i;j++) await page.keyboard.press('Tab');
+        const focused = exampleNav.locator('a:focus');
+        const target = href(targetSuffix) + '#dispatch-example';
+        assert.equal(await focused.getAttribute('hreflang'),targetLang);
+        assert.equal(await focused.getAttribute('lang'),targetLang);
+        assert.equal(await focused.evaluate(a=>a.href),target);
+        await Promise.all([page.waitForURL(target),page.keyboard.press('Enter')]);
+        assert.equal(await page.locator('html').getAttribute('lang'),targetLang);
+        await page.waitForFunction(() => document.activeElement?.id === 'dispatch-example');
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),href(targetSuffix));
+      }
+      console.log(lang+' '+width+'px: all four example language links delivered native fragment focus');
       console.log(lang+' '+width+'px: keyboard, language and links OK');
       await page.close();
     }

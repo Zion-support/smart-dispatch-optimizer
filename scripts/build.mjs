@@ -16,6 +16,8 @@ function render(lang, loc) {
     '<link rel="alternate" hreflang="' + l + '" href="' + base + slug(x) + '">');
   const nav = Object.entries(data.locales).map(([l,x]) => '<li><a href="./' + slug(x) + '" lang="' + l + '" hreflang="' + l + '"' +
     (l === lang ? ' aria-current="page"' : '') + '>' + escape(x.language) + '</a></li>');
+  const exampleNav = Object.entries(data.locales).filter(([l]) => l !== lang).map(([l,x]) =>
+    '<li><a href="./' + slug(x) + '#dispatch-example" lang="' + l + '" hreflang="' + l + '">' + escape(x.language) + '</a></li>');
   const related = data.links.map(([url,label]) => url === 'https://zion-support.github.io/dispatch-window-optimizer/'
     ? '<li><a id="dispatch-window-link" href="' + host + '/dispatch-window-optimizer/' + slug(loc) + '#window-estimate" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.windowLabel) + '</a></li>'
     : '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>');
@@ -34,6 +36,8 @@ function render(lang, loc) {
     '<p class="actions"><a id="visit-checklist" href="' + guide(loc) + '" hreflang="' + lang + '">' + guideLabel + '</a></p>',
     '</section>', '<p class="actions"><a id="directory-return" href="' + directory(loc) + '" hreflang="' + lang + '">' + dirLabel + '</a></p>',
     '<p class="actions"><a id="triage-scope-link" href="' + host + '/ticket-triage-ai/' + slug(loc) + '#triage-example" hreflang="' + lang + '">' + escape(loc.triageLabel) + '</a></p>',
+    '<nav id="example-languages" aria-labelledby="example-languages-label">',
+    '<h2 id="example-languages-label">' + escape(loc.exampleLanguageLabel) + '</h2>', '<ul>', ...exampleNav, '</ul>', '</nav>',
     '<section><h2>' + resources + '</h2><ul>', ...related, '</ul></section>', '</main>',
     '<footer><a href="' + source + '">' + sourceLabel + '</a> · © 2026 Zion Tech Group</footer>',
     '</body>', '</html>', '',

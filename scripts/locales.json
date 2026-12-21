@@ -18,7 +18,8 @@
         "Source on GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: estimate weekly workload for a proposed window",
-      "triageLabel": "If the ticket scope is unclear, see how to confirm the asset and impact before planning the visit"
+      "triageLabel": "If the ticket scope is unclear, see how to confirm the asset and impact before planning the visit",
+      "slaReturnLabel": "Return to the illustrative workload check"
     },
     "pt-BR": {
       "exampleLanguageLabel": "Leia este exemplo em outro idioma",
@@ -38,7 +39,8 @@
         "Código-fonte no GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: estime a carga semanal para a janela proposta",
-      "triageLabel": "Se o escopo do chamado não estiver claro, veja como confirmar o ativo e o impacto antes de planejar a visita"
+      "triageLabel": "Se o escopo do chamado não estiver claro, veja como confirmar o ativo e o impacto antes de planejar a visita",
+      "slaReturnLabel": "Voltar à verificação ilustrativa de carga de trabalho"
     },
     "es": {
       "exampleLanguageLabel": "Lee este ejemplo en otro idioma",
@@ -58,7 +60,8 @@
         "Código fuente en GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: estime la carga semanal para la franja propuesta",
-      "triageLabel": "Si el alcance del ticket no está claro, consulta cómo confirmar el activo y el impacto antes de planificar la visita"
+      "triageLabel": "Si el alcance del ticket no está claro, consulta cómo confirmar el activo y el impacto antes de planificar la visita",
+      "slaReturnLabel": "Volver a la comprobación ilustrativa de la carga de trabajo"
     },
     "fr": {
       "exampleLanguageLabel": "Lire cet exemple dans une autre langue",
@@ -78,7 +81,8 @@
         "Code source sur GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer : estimer la charge hebdomadaire pour le créneau proposé",
-      "triageLabel": "Si le périmètre du ticket n’est pas clair, voyez comment confirmer l’actif et l’impact avant de préparer l’intervention"
+      "triageLabel": "Si le périmètre du ticket n’est pas clair, voyez comment confirmer l’actif et l’impact avant de préparer l’intervention",
+      "slaReturnLabel": "Revenir à l’estimation illustrative de la charge de travail"
     },
     "de": {
       "exampleLanguageLabel": "Dieses Beispiel in einer anderen Sprache lesen",
@@ -98,7 +102,8 @@
         "Quellcode auf GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: wöchentliche Auslastung für das geplante Zeitfenster schätzen",
-      "triageLabel": "Wenn der Umfang des Tickets unklar ist, lesen Sie, wie Sie das betroffene Gerät und die Auswirkungen vor der Einsatzplanung klären"
+      "triageLabel": "Wenn der Umfang des Tickets unklar ist, lesen Sie, wie Sie das betroffene Gerät und die Auswirkungen vor der Einsatzplanung klären",
+      "slaReturnLabel": "Zurück zum beispielhaften Auslastungscheck"
     }
   },
   "links": [

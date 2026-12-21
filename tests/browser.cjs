@@ -16,12 +16,18 @@ async function check(files, chromium, launchOptions = {}) {
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const workload = origin + '/dispatch-window-optimizer/' + (suffix ? filename(suffix) : '') + '#window-estimate';
       const triage = origin + '/ticket-triage-ai/' + (suffix ? filename(suffix) : '') + '#triage-example';
+      const sla = origin + '/sla-risk-forecaster/' + (suffix ? filename(suffix) : '') + '#workload-calculator';
+      const dispatch = href(suffix) + '#dispatch-example';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
+        }
+        if (u.href === sla.split('#')[0]) {
+          const body = '<!doctype html><html lang="'+lang+'"><main><h1 id="workload-calculator" tabindex="-1">SLA workload fixture</h1><a href="'+dispatch+'">Dispatch example</a></main></html>';
+          return route.fulfill({contentType:'text/html; charset=utf-8',body});
         }
         if (u.href === triage.split('#')[0]) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="triage-example" tabindex="-1">Triage fixture</h1></main></html>'});
@@ -34,8 +40,12 @@ async function check(files, chromium, launchOptions = {}) {
         }
         return route.abort();
       });
-      const response = await page.goto(href(suffix) + '#dispatch-example');
-      assert.equal(response.status(),200);
+      const slaResponse = await page.goto(sla);
+      assert.equal(slaResponse.status(),200);
+      await page.waitForFunction(() => document.activeElement?.id === 'workload-calculator');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('a:focus').getAttribute('href'),dispatch);
+      await Promise.all([page.waitForURL(dispatch),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       // Verify native fragment behavior; never call focus() to make this pass.
       const heading = page.locator('#dispatch-example');
@@ -58,7 +68,21 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
       assert.equal(await page.locator(':focus').getAttribute('href'),guide);
       await page.keyboard.press('Tab');
-      assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
+      const slaLink = page.locator('a#sla-workload-return:focus');
+      assert.equal(await slaLink.getAttribute('href'),sla);
+      assert.equal(await slaLink.getAttribute('hreflang'),lang);
+      assert.equal(await slaLink.innerText(),{"en":"Return to the illustrative workload check","pt-BR":"Voltar à verificação ilustrativa de carga de trabalho","es":"Volver a la comprobación ilustrativa de la carga de trabajo","fr":"Revenir à l’estimation illustrative de la charge de travail","de":"Zurück zum beispielhaften Auslastungscheck"}[lang]);
+      await Promise.all([page.waitForURL(sla),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.waitForFunction(() => document.activeElement?.id === 'workload-calculator');
+      console.log(lang+' '+width+'px: SLA-to-dispatch and same-language return both reached native heading focus');
+      await page.keyboard.press('Tab');
+      await Promise.all([page.waitForURL(dispatch),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'dispatch-example');
+      for (const id of ['visit-checklist','sla-workload-return','directory-return']) {
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
       assert.equal(await page.locator(':focus').getAttribute('href'),directory);
       await page.keyboard.press('Tab');
@@ -105,7 +129,7 @@ async function check(files, chromium, launchOptions = {}) {
         assert.equal(await exampleNav.getAttribute('aria-labelledby'),'example-languages-label');
         assert.equal(await exampleNav.locator('a').count(),4);
         assert.equal(await exampleNav.locator('a[hreflang="'+lang+'"]').count(),0);
-        for (const id of ['visit-checklist','directory-return','triage-scope-link']) {
+        for (const id of ['visit-checklist','sla-workload-return','directory-return','triage-scope-link']) {
           await page.keyboard.press('Tab');
           assert.equal(await page.locator(':focus').getAttribute('id'),id);
         }

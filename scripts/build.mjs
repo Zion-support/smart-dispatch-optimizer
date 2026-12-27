@@ -41,7 +41,9 @@ function render(lang, loc) {
     '<p class="actions"><a id="triage-scope-link" href="' + host + '/ticket-triage-ai/' + slug(loc) + '#triage-example" hreflang="' + lang + '">' + escape(loc.triageLabel) + '</a></p>',
     '<nav id="example-languages" aria-labelledby="example-languages-label">',
     '<h2 id="example-languages-label">' + escape(loc.exampleLanguageLabel) + '</h2>', '<ul>', ...exampleNav, '</ul>', '</nav>',
-    '<section><h2>' + resources + '</h2><ul>', ...related, '</ul></section>', '</main>',
+    '<section><h2>' + resources + '</h2><ul>', ...related,
+    '<li><a id="replacement-visit-link" href="' + host + '/zion-ai-site-survey-planner/' + slug(loc) + '#visit-checklist" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="replacement-visit-note">' + escape(loc.replacementVisitLabel) + '</a><p id="replacement-visit-note">' + escape(loc.replacementVisitNote) + '</p></li>',
+    '</ul></section>', '</main>',
     '<footer><a href="' + source + '">' + sourceLabel + '</a> · © 2026 Zion Tech Group</footer>',
     '</body>', '</html>', '',
   ].join('\n');

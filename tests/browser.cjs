@@ -4,6 +4,33 @@ const assert = require('node:assert/strict');
 const healthLabels={"en":"Review your IT support","pt-BR":"Avalie o suporte de TI","es":"Evalúa el soporte de TI","fr":"Évaluer le support informatique","de":"IT-Support prüfen"};
 const healthURL=lang=>'https://ziontechgroup.com/managed-it-health-check/'+(lang==='pt-BR'?'':lang+'/');
 const legacyRelated=['https://zion-support.github.io/field-tech-marketplace/','https://zion-support.github.io/geo-coverage-finder/','https://zion-support.github.io/technician-route-ai/','https://zion-support.github.io/field-service-quote-engine/','https://zion-support.github.io/onsite-work-order-copilot/','https://zion-support.github.io/escalation-sentinel/','https://zion-support.github.io/incident-runbook-ai/'];
+const replacementContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/#visit-checklist",
+    "label": "For a replacement-part visit, review the separate readiness checklist",
+    "note": "Use this manual checklist to review part receipt and identity, site access and written approvals. Checking items does not authorize or dispatch a visit, and this link transfers no data."
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-pt-br.html#visit-checklist",
+    "label": "Para uma visita de substituição de peça, confira o checklist específico de preparação",
+    "note": "Use este checklist manual para revisar o recebimento e a identificação da peça, o acesso ao local e as aprovações por escrito. Marcar itens não autoriza a visita nem mobiliza um técnico, e este link não transfere dados."
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-es.html#visit-checklist",
+    "label": "Para una visita de sustitución de pieza, consulte la lista específica de preparación",
+    "note": "Use esta lista manual para revisar la recepción y la identificación de la pieza, el acceso al sitio y las aprobaciones por escrito. Marcar elementos no autoriza la visita ni moviliza a un técnico, y este enlace no transfiere datos."
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-fr.html#visit-checklist",
+    "label": "Pour une visite de remplacement de pièce, consultez la liste de préparation dédiée",
+    "note": "Utilisez cette liste manuelle pour vérifier la réception et l’identification de la pièce, l’accès au site et les autorisations écrites. Cocher des éléments n’autorise ni ne déclenche une intervention, et ce lien ne transfère aucune donnée."
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-de.html#visit-checklist",
+    "label": "Checkliste zur Vorbereitung eines Ersatzteilaustauschs vor Ort ansehen",
+    "note": "Nutzen Sie diese manuelle Checkliste, um den Erhalt und die Identifizierung des Teils, den Standortzugang und schriftliche Freigaben zu prüfen. Das Abhaken genehmigt oder veranlasst keinen Einsatz, und dieser Link überträgt keine Daten."
+  }
+};
 function checkHealth(files) {
  for(const [lang,label] of Object.entries(healthLabels)){
   const name=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
@@ -14,9 +41,14 @@ function checkHealth(files) {
   assert.deepEqual(health.map(([,href,own,destination,text])=>[href,own,destination,text]),[[healthURL(lang),lang,lang,label]],lang);
   const links=[...section.matchAll(/<a(?: id="[^"]+")? href="([^"]+)"/g)].map(m=>m[1]);
   const window='https://ziontechgroup.com/dispatch-window-optimizer/'+(lang==='en'?'':name)+'#window-estimate';
-  assert.deepEqual(links,[...legacyRelated.slice(0,5),window,...legacyRelated.slice(5),healthURL(lang)],lang);
+  const replacement=replacementContracts[lang];
+  assert.deepEqual(links,[...legacyRelated.slice(0,5),window,...legacyRelated.slice(5),healthURL(lang),replacement.href],lang);
+  assert.ok(section.includes('<a id="replacement-visit-link" href="'+replacement.href+'" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="replacement-visit-note">'+replacement.label+'</a><p id="replacement-visit-note">'+replacement.note+'</p>'),lang);
+  assert.equal((html.match(/\bid="replacement-visit-link"/g)||[]).length,1,lang);
+  assert.equal((html.match(/\bid="replacement-visit-note"/g)||[]).length,1,lang);
+  assert.equal(new URL(replacement.href).search,'');
  }
- console.log('Five native health-check contracts, eight prior related links and order unchanged');
+ console.log('Five native health-check and replacement-visit contracts, all prior related links and order unchanged');
 }
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
@@ -37,12 +69,20 @@ async function check(files, chromium, launchOptions = {}) {
       const dispatch = href(suffix) + '#dispatch-example';
       const health = healthURL(lang);
       const healthVisits=[];
+      const replacement=replacementContracts[lang];
+      const replacementDoc=replacement.href.split('#')[0];
+      const replacementVisits=[];
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
         if (u.href === health) {
           healthVisits.push(u.href);
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+health+'"></head><main><h1>'+healthLabels[lang]+'</h1></main></html>'});
+        }
+        if (u.href === replacementDoc) {
+          replacementVisits.push(u.href);
+          const checks=Array.from({length:8},(_,i)=>'<label><input type="checkbox">Fictional checklist item '+(i+1)+'</label>').join('');
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+replacementDoc+'"></head><main><section aria-labelledby="visit-checklist"><h2 id="visit-checklist" tabindex="-1">Replacement visit fixture</h2><fieldset><legend>Manual checks</legend>'+checks+'</fieldset></section></main></html>'});
         }
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
@@ -146,6 +186,35 @@ async function check(files, chromium, launchOptions = {}) {
       assert.deepEqual(healthVisits,[health]);
       await page.goBack();
       console.log(lang+' '+width+'px: native IT health-check keyboard destination');
+      const replacementLink=page.locator('#replacement-visit-link');
+      assert.equal(await replacementLink.getAttribute('href'),replacement.href);
+      assert.equal(await replacementLink.getAttribute('lang'),lang);
+      assert.equal(await replacementLink.getAttribute('hreflang'),lang);
+      assert.equal(await replacementLink.getAttribute('aria-describedby'),'replacement-visit-note');
+      assert.equal(await replacementLink.innerText(),replacement.label);
+      assert.equal(await page.locator('#replacement-visit-note').innerText(),replacement.note);
+      await healthLink.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'replacement-visit-link');
+      assert.equal(await replacementLink.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(replacement.href),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),replacementDoc);
+      // The real five target H2 elements are focusable. Observe Chromium's native fragment focus;
+      // do not set it. The first checkbox should be the next real Tab, still unchecked.
+      assert.equal(await page.locator('#visit-checklist').getAttribute('tabindex'),'-1');
+      await page.waitForFunction(()=>document.activeElement===document.querySelector('h2#visit-checklist'),undefined,{timeout:5000});
+      assert.equal(await page.locator('#visit-checklist').evaluate(el=>el===el.ownerDocument.activeElement),true);
+      assert.equal(await page.locator('input[type=checkbox]').count(),8);
+      assert.equal(await page.locator('input:checked,form').count(),0);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('input[type=checkbox]').first().evaluate(el=>el===el.ownerDocument.activeElement),true);
+      assert.equal(await page.locator('input:checked,form').count(),0);
+      assert.deepEqual(replacementVisits,[replacementDoc]);
+      await page.goBack();
+      assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
+      assert.equal(await page.locator('.example p').first().innerText(),scenario);
+      console.log(lang+' '+width+'px: native replacement visit checklist, immediate heading and first checkbox Tab, no checked data');
+
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav:not(#example-languages) a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));

@@ -20,7 +20,9 @@
       "windowLabel": "Dispatch Window Optimizer: estimate weekly workload for a proposed window",
       "healthLabel": "Review your IT support",
       "triageLabel": "If the ticket scope is unclear, see how to confirm the asset and impact before planning the visit",
-      "slaReturnLabel": "Return to the illustrative workload check"
+      "slaReturnLabel": "Return to the illustrative workload check",
+      "replacementVisitLabel": "For a replacement-part visit, review the separate readiness checklist",
+      "replacementVisitNote": "Use this manual checklist to review part receipt and identity, site access and written approvals. Checking items does not authorize or dispatch a visit, and this link transfers no data."
     },
     "pt-BR": {
       "exampleLanguageLabel": "Leia este exemplo em outro idioma",
@@ -42,7 +44,9 @@
       "windowLabel": "Dispatch Window Optimizer: estime a carga semanal para a janela proposta",
       "healthLabel": "Avalie o suporte de TI",
       "triageLabel": "Se o escopo do chamado não estiver claro, veja como confirmar o ativo e o impacto antes de planejar a visita",
-      "slaReturnLabel": "Voltar à verificação ilustrativa de carga de trabalho"
+      "slaReturnLabel": "Voltar à verificação ilustrativa de carga de trabalho",
+      "replacementVisitLabel": "Para uma visita de substituição de peça, confira o checklist específico de preparação",
+      "replacementVisitNote": "Use este checklist manual para revisar o recebimento e a identificação da peça, o acesso ao local e as aprovações por escrito. Marcar itens não autoriza a visita nem mobiliza um técnico, e este link não transfere dados."
     },
     "es": {
       "exampleLanguageLabel": "Lee este ejemplo en otro idioma",
@@ -64,7 +68,9 @@
       "windowLabel": "Dispatch Window Optimizer: estime la carga semanal para la franja propuesta",
       "healthLabel": "Evalúa el soporte de TI",
       "triageLabel": "Si el alcance del ticket no está claro, consulta cómo confirmar el activo y el impacto antes de planificar la visita",
-      "slaReturnLabel": "Volver a la comprobación ilustrativa de la carga de trabajo"
+      "slaReturnLabel": "Volver a la comprobación ilustrativa de la carga de trabajo",
+      "replacementVisitLabel": "Para una visita de sustitución de pieza, consulte la lista específica de preparación",
+      "replacementVisitNote": "Use esta lista manual para revisar la recepción y la identificación de la pieza, el acceso al sitio y las aprobaciones por escrito. Marcar elementos no autoriza la visita ni moviliza a un técnico, y este enlace no transfiere datos."
     },
     "fr": {
       "exampleLanguageLabel": "Lire cet exemple dans une autre langue",
@@ -86,7 +92,9 @@
       "windowLabel": "Dispatch Window Optimizer : estimer la charge hebdomadaire pour le créneau proposé",
       "healthLabel": "Évaluer le support informatique",
       "triageLabel": "Si le périmètre du ticket n’est pas clair, voyez comment confirmer l’actif et l’impact avant de préparer l’intervention",
-      "slaReturnLabel": "Revenir à l’estimation illustrative de la charge de travail"
+      "slaReturnLabel": "Revenir à l’estimation illustrative de la charge de travail",
+      "replacementVisitLabel": "Pour une visite de remplacement de pièce, consultez la liste de préparation dédiée",
+      "replacementVisitNote": "Utilisez cette liste manuelle pour vérifier la réception et l’identification de la pièce, l’accès au site et les autorisations écrites. Cocher des éléments n’autorise ni ne déclenche une intervention, et ce lien ne transfère aucune donnée."
     },
     "de": {
       "exampleLanguageLabel": "Dieses Beispiel in einer anderen Sprache lesen",
@@ -108,7 +116,9 @@
       "windowLabel": "Dispatch Window Optimizer: wöchentliche Auslastung für das geplante Zeitfenster schätzen",
       "healthLabel": "IT-Support prüfen",
       "triageLabel": "Wenn der Umfang des Tickets unklar ist, lesen Sie, wie Sie das betroffene Gerät und die Auswirkungen vor der Einsatzplanung klären",
-      "slaReturnLabel": "Zurück zum beispielhaften Auslastungscheck"
+      "slaReturnLabel": "Zurück zum beispielhaften Auslastungscheck",
+      "replacementVisitLabel": "Checkliste zur Vorbereitung eines Ersatzteilaustauschs vor Ort ansehen",
+      "replacementVisitNote": "Nutzen Sie diese manuelle Checkliste, um den Erhalt und die Identifizierung des Teils, den Standortzugang und schriftliche Freigaben zu prüfen. Das Abhaken genehmigt oder veranlasst keinen Einsatz, und dieser Link überträgt keine Daten."
     }
   },
   "links": [

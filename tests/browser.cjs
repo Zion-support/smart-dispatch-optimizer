@@ -1,6 +1,23 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const healthLabels={"en":"Review your IT support","pt-BR":"Avalie o suporte de TI","es":"Evalúa el soporte de TI","fr":"Évaluer le support informatique","de":"IT-Support prüfen"};
+const healthURL=lang=>'https://ziontechgroup.com/managed-it-health-check/'+(lang==='pt-BR'?'':lang+'/');
+const legacyRelated=['https://zion-support.github.io/field-tech-marketplace/','https://zion-support.github.io/geo-coverage-finder/','https://zion-support.github.io/technician-route-ai/','https://zion-support.github.io/field-service-quote-engine/','https://zion-support.github.io/onsite-work-order-copilot/','https://zion-support.github.io/escalation-sentinel/','https://zion-support.github.io/incident-runbook-ai/'];
+function checkHealth(files) {
+ for(const [lang,label] of Object.entries(healthLabels)){
+  const name=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+  const html=files[name];
+  assert.ok(!html.includes('https://zion-support.github.io/managed-it-health-check/'),lang);
+  const section=html.split('<nav id="example-languages"')[1].split('</nav>')[1].split('</section>')[0];
+  const health=[...section.matchAll(/<a id="managed-it-health-link" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(health.map(([,href,own,destination,text])=>[href,own,destination,text]),[[healthURL(lang),lang,lang,label]],lang);
+  const links=[...section.matchAll(/<a(?: id="[^"]+")? href="([^"]+)"/g)].map(m=>m[1]);
+  const window='https://ziontechgroup.com/dispatch-window-optimizer/'+(lang==='en'?'':name)+'#window-estimate';
+  assert.deepEqual(links,[...legacyRelated.slice(0,5),window,...legacyRelated.slice(5),healthURL(lang)],lang);
+ }
+ console.log('Five native health-check contracts, eight prior related links and order unchanged');
+}
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
   const origin = 'https://ziontechgroup.com';
@@ -18,9 +35,15 @@ async function check(files, chromium, launchOptions = {}) {
       const triage = origin + '/ticket-triage-ai/' + (suffix ? filename(suffix) : '') + '#triage-example';
       const sla = origin + '/sla-risk-forecaster/' + (suffix ? filename(suffix) : '') + '#workload-calculator';
       const dispatch = href(suffix) + '#dispatch-example';
+      const health = healthURL(lang);
+      const healthVisits=[];
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
-        if (u.origin !== origin) return route.abort();
+        if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
+        if (u.href === health) {
+          healthVisits.push(u.href);
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+health+'"></head><main><h1>'+healthLabels[lang]+'</h1></main></html>'});
+        }
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
@@ -109,6 +132,20 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       await page.waitForFunction(() => document.activeElement?.id === 'window-estimate');
       await page.goBack();
+      const healthLink=page.locator('#managed-it-health-link');
+      assert.equal(await healthLink.getAttribute('href'),health);
+      assert.equal(await healthLink.getAttribute('lang'),lang);
+      assert.equal(await healthLink.getAttribute('hreflang'),lang);
+      assert.equal(await healthLink.innerText(),healthLabels[lang]);
+      await healthLink.locator('xpath=../preceding-sibling::li[1]/a').press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'managed-it-health-link');
+      assert.equal(await healthLink.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(health),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),health);
+      assert.deepEqual(healthVisits,[health]);
+      await page.goBack();
+      console.log(lang+' '+width+'px: native IT health-check keyboard destination');
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav:not(#example-languages) a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
@@ -154,4 +191,8 @@ async function check(files, chromium, launchOptions = {}) {
 }
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
-check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
+checkHealth(files);
+if(!process.argv.includes('--static-only')) {
+  const {chromium}=require('playwright');
+  check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
+}

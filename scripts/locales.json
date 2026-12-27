@@ -18,6 +18,7 @@
         "Source on GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: estimate weekly workload for a proposed window",
+      "healthLabel": "Review your IT support",
       "triageLabel": "If the ticket scope is unclear, see how to confirm the asset and impact before planning the visit",
       "slaReturnLabel": "Return to the illustrative workload check"
     },
@@ -39,6 +40,7 @@
         "Código-fonte no GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: estime a carga semanal para a janela proposta",
+      "healthLabel": "Avalie o suporte de TI",
       "triageLabel": "Se o escopo do chamado não estiver claro, veja como confirmar o ativo e o impacto antes de planejar a visita",
       "slaReturnLabel": "Voltar à verificação ilustrativa de carga de trabalho"
     },
@@ -60,6 +62,7 @@
         "Código fuente en GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: estime la carga semanal para la franja propuesta",
+      "healthLabel": "Evalúa el soporte de TI",
       "triageLabel": "Si el alcance del ticket no está claro, consulta cómo confirmar el activo y el impacto antes de planificar la visita",
       "slaReturnLabel": "Volver a la comprobación ilustrativa de la carga de trabajo"
     },
@@ -81,6 +84,7 @@
         "Code source sur GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer : estimer la charge hebdomadaire pour le créneau proposé",
+      "healthLabel": "Évaluer le support informatique",
       "triageLabel": "Si le périmètre du ticket n’est pas clair, voyez comment confirmer l’actif et l’impact avant de préparer l’intervention",
       "slaReturnLabel": "Revenir à l’estimation illustrative de la charge de travail"
     },
@@ -102,6 +106,7 @@
         "Quellcode auf GitHub"
       ],
       "windowLabel": "Dispatch Window Optimizer: wöchentliche Auslastung für das geplante Zeitfenster schätzen",
+      "healthLabel": "IT-Support prüfen",
       "triageLabel": "Wenn der Umfang des Tickets unklar ist, lesen Sie, wie Sie das betroffene Gerät und die Auswirkungen vor der Einsatzplanung klären",
       "slaReturnLabel": "Zurück zum beispielhaften Auslastungscheck"
     }
@@ -140,7 +145,7 @@
       "Incident Runbook AI"
     ],
     [
-      "https://zion-support.github.io/managed-it-health-check/",
+      "https://ziontechgroup.com/managed-it-health-check/",
       "Managed IT Health Check"
     ]
   ]

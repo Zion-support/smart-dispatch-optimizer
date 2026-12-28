@@ -3,7 +3,9 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const healthLabels={"en":"Review your IT support","pt-BR":"Avalie o suporte de TI","es":"Evalúa el soporte de TI","fr":"Évaluer le support informatique","de":"IT-Support prüfen"};
 const healthURL=lang=>'https://ziontechgroup.com/managed-it-health-check/'+(lang==='pt-BR'?'':lang+'/');
-const legacyRelated=['https://zion-support.github.io/field-tech-marketplace/','https://zion-support.github.io/geo-coverage-finder/','https://zion-support.github.io/technician-route-ai/','https://zion-support.github.io/field-service-quote-engine/','https://zion-support.github.io/onsite-work-order-copilot/','https://zion-support.github.io/escalation-sentinel/','https://zion-support.github.io/incident-runbook-ai/'];
+const legacyRelated=['https://zion-support.github.io/field-tech-marketplace/','https://zion-support.github.io/technician-route-ai/','https://zion-support.github.io/field-service-quote-engine/','https://zion-support.github.io/onsite-work-order-copilot/','https://zion-support.github.io/escalation-sentinel/','https://zion-support.github.io/incident-runbook-ai/'];
+const coverageLabels={"en":"Supplier checklist: confirmed coverage is not confirmed qualification","pt-BR":"Checklist de fornecedores: cobertura confirmada não comprova qualificação","es":"Lista de proveedores: la cobertura confirmada no demuestra la cualificación","fr":"Liste de contrôle fournisseur : une zone couverte ne prouve pas la qualification","de":"Lieferantencheckliste: Ein bestätigtes Einsatzgebiet belegt keine Qualifikation"};
+const coverageURL=lang=>'https://ziontechgroup.com/vendor-onboarding-copilot/'+(lang==='en'?'':'index-'+lang.toLowerCase()+'.html')+'#onboarding-example';
 const replacementContracts={
   "en": {
     "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/#visit-checklist",
@@ -70,7 +72,9 @@ function checkHealth(files) {
   const window='https://ziontechgroup.com/dispatch-window-optimizer/'+(lang==='en'?'':name)+'#window-estimate';
   const replacement=replacementContracts[lang];
   const quote=quoteContracts[lang];
-  assert.deepEqual(links,[...legacyRelated.slice(0,5),window,...legacyRelated.slice(5),healthURL(lang),replacement.href,quote.href],lang);
+  assert.deepEqual(links,[legacyRelated[0],coverageURL(lang),...legacyRelated.slice(1,4),window,...legacyRelated.slice(4),healthURL(lang),replacement.href,quote.href],lang);
+  assert.deepEqual([...section.matchAll(/<a id="coverage-qualification-link" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)].map(([,href,own,dest,text])=>[href,own,dest,text]),[[coverageURL(lang),lang,lang,coverageLabels[lang]]],lang);
+  assert.ok(!section.includes('geo-coverage-finder'),lang);
   assert.ok(section.includes('<a id="quote-cost-evidence-link" href="'+quote.href+'" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="quote-cost-evidence-note">'+quote.label+'</a><p id="quote-cost-evidence-note">'+quote.note+'</p>'),lang);
   assert.equal((html.match(/\bid="quote-cost-evidence-link"/g)||[]).length,1,lang);
   assert.equal((html.match(/\bid="quote-cost-evidence-note"/g)||[]).length,1,lang);
@@ -81,7 +85,7 @@ function checkHealth(files) {
   assert.equal((html.match(/\bid="replacement-visit-note"/g)||[]).length,1,lang);
   assert.equal(new URL(replacement.href).search,'');
  }
- console.log('Five native health-check and replacement-visit contracts, all prior related links and order unchanged');
+ console.log('Five native health-check and replacement-visit contracts, native coverage link and all other prior related links/order unchanged');
 }
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
@@ -100,6 +104,9 @@ async function check(files, chromium, launchOptions = {}) {
       const triage = origin + '/ticket-triage-ai/' + (suffix ? filename(suffix) : '') + '#triage-example';
       const sla = origin + '/sla-risk-forecaster/' + (suffix ? filename(suffix) : '') + '#workload-calculator';
       const dispatch = href(suffix) + '#dispatch-example';
+      const coverage=coverageURL(lang);
+      const coverageDoc=coverage.split('#')[0];
+      const coverageVisits=[];
       const health = healthURL(lang);
       const healthVisits=[];
       const replacement=replacementContracts[lang];
@@ -111,6 +118,10 @@ async function check(files, chromium, launchOptions = {}) {
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
+        if (u.href === coverageDoc) {
+          coverageVisits.push([route.request().method(),u.href]);
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+coverageDoc+'"></head><main><h2 id="onboarding-example" tabindex="-1">Coverage confirmed, qualification pending fixture</h2></main></html>'});
+        }
         if (u.href === health) {
           healthVisits.push(u.href);
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+health+'"></head><main><h1>'+healthLabels[lang]+'</h1></main></html>'});
@@ -280,6 +291,26 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('.example p').first().innerText(),scenario);
       assert.equal(await page.locator('#quote-cost-evidence-note').innerText(),quote.note);
       console.log(lang+' '+width+'px: native quote cost evidence, focus and unchanged default local inputs, no quote or dispatch');
+      const coverageLink=page.locator('#coverage-qualification-link');
+      assert.equal(await coverageLink.getAttribute('href'),coverage);
+      assert.equal(await coverageLink.getAttribute('lang'),lang);
+      assert.equal(await coverageLink.getAttribute('hreflang'),lang);
+      assert.equal(await coverageLink.innerText(),coverageLabels[lang]);
+      await coverageLink.locator('xpath=../preceding-sibling::li[1]/a').press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'coverage-qualification-link');
+      assert.equal(await coverageLink.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(coverage),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),coverageDoc);
+      await page.waitForFunction(()=>document.activeElement?.id==='onboarding-example');
+      assert.equal(await page.locator('form,input,select,textarea,button,script,iframe').count(),0);
+      assert.deepEqual(coverageVisits,[['GET',coverageDoc]]);
+      await page.goBack();
+      assert.equal(page.url(),dispatch);
+      assert.equal(await page.locator('.example p').first().innerText(),scenario);
+      assert.equal(await page.locator('form,input,select,textarea,button,script,iframe').count(),0);
+      assert.equal(await page.locator('main > section:last-of-type ul a').count(),11);
+      console.log(lang+' '+width+'px: native coverage/qualification checklist, Back and no operational action');
 
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav:not(#example-languages) a[hreflang="'+nextLang+'"]').press('Enter');
@@ -327,6 +358,10 @@ async function check(files, chromium, launchOptions = {}) {
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
 checkHealth(files);
+assert.throws(()=>checkHealth({...files,'index-pt-br.html':files['index-pt-br.html'].replace(coverageURL('pt-BR'),coverageURL('en'))}));
+assert.throws(()=>checkHealth({...files,'index-pt-br.html':files['index-pt-br.html'].replace(coverageLabels['pt-BR'],'Mapa de cobertura em tempo real')}));
+assert.throws(()=>checkHealth({...files,'index-pt-br.html':files['index-pt-br.html'].replace(coverageURL('pt-BR'),'https://zion-support.github.io/geo-coverage-finder/')}));
+console.log('Three coverage mutations rejected (wrong locale, unsupported real-time claim, legacy link)');
 if(!process.argv.includes('--static-only')) {
   const {chromium}=require('playwright');
   check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});

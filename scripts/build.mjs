@@ -22,6 +22,8 @@ function render(lang, loc) {
     ? '<li><a id="dispatch-window-link" href="' + host + '/dispatch-window-optimizer/' + slug(loc) + '#window-estimate" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.windowLabel) + '</a></li>'
     : url === 'https://ziontechgroup.com/vendor-onboarding-copilot/'
     ? '<li><a id="coverage-qualification-link" href="' + url + slug(loc) + '#onboarding-example" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.coverageLabel) + '</a></li>'
+    : url === 'https://ziontechgroup.com/quote-builder-ai/'
+    ? '<li><a id="labor-quote-link" href="' + url + (lang==='en'?'':loc.directory+'/') + '#calculator" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="labor-quote-note">' + escape(loc.laborQuoteLabel) + '</a><p id="labor-quote-note">' + escape(loc.laborQuoteNote) + '</p></li>'
     : url === 'https://ziontechgroup.com/managed-it-health-check/'
     ? '<li><a id="managed-it-health-link" href="' + url + (lang === 'pt-BR' ? '' : lang + '/') + '" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.healthLabel) + '</a></li>'
     : '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>');

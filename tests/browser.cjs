@@ -31,6 +31,33 @@ const replacementContracts={
     "note": "Nutzen Sie diese manuelle Checkliste, um den Erhalt und die Identifizierung des Teils, den Standortzugang und schriftliche Freigaben zu prüfen. Das Abhaken genehmigt oder veranlasst keinen Einsatz, und dieser Link überträgt keine Daten."
   }
 };
+const quoteContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026.html#quote-cost-evidence-example",
+    "label": "Before confirming the visit price, review the fictional full-cost evidence example",
+    "note": "Qualification and written availability do not establish full cost. Keep the quote provisional if travel or taxes are unconfirmed; record zero only when there is written confirmation of no separate charge. This link transfers no data and does not authorize a quote or dispatch."
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-cost-evidence-example",
+    "label": "Antes de confirmar o preço da visita, veja o exemplo fictício de evidência de custo completo",
+    "note": "Qualificação e disponibilidade por escrito não comprovam o custo completo. Mantenha a cotação provisória se deslocamento ou impostos não estiverem confirmados; registre zero só quando houver confirmação escrita de que não haverá cobrança à parte. Este link não transfere dados nem autoriza cotação ou despacho."
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-es.html#quote-cost-evidence-example",
+    "label": "Antes de confirmar el precio de la visita, consulte el ejemplo ficticio de evidencia del costo total",
+    "note": "La cualificación y la disponibilidad por escrito no demuestran el costo total. Mantenga la cotización provisional si no se confirman el desplazamiento o los impuestos; registre cero solo cuando haya confirmación escrita de que no se cobrará aparte. Este enlace no transfiere datos ni autoriza una cotización o un envío de técnicos."
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-fr.html#quote-cost-evidence-example",
+    "label": "Avant de confirmer le prix de l’intervention, consultez l’exemple fictif de justificatifs du coût complet",
+    "note": "La qualification et la disponibilité écrite ne prouvent pas le coût complet. Gardez le devis provisoire si le déplacement ou les taxes ne sont pas confirmés ; indiquez zéro uniquement si l’absence de facturation distincte est confirmée par écrit. Ce lien ne transfère aucune donnée et n’autorise ni devis ni intervention."
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-de.html#quote-cost-evidence-example",
+    "label": "Vor der Preisbestätigung das fiktive Beispiel für den Nachweis der Gesamtkosten prüfen",
+    "note": "Qualifikation und schriftlich bestätigte Verfügbarkeit belegen nicht die Gesamtkosten. Lassen Sie das Angebot vorläufig, wenn Anfahrt oder Steuern unbestätigt sind; tragen Sie null nur bei schriftlicher Bestätigung ein, dass keine gesonderte Berechnung erfolgt. Dieser Link überträgt keine Daten und genehmigt weder ein Angebot noch einen Einsatz."
+  }
+};
 function checkHealth(files) {
  for(const [lang,label] of Object.entries(healthLabels)){
   const name=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
@@ -42,7 +69,13 @@ function checkHealth(files) {
   const links=[...section.matchAll(/<a(?: id="[^"]+")? href="([^"]+)"/g)].map(m=>m[1]);
   const window='https://ziontechgroup.com/dispatch-window-optimizer/'+(lang==='en'?'':name)+'#window-estimate';
   const replacement=replacementContracts[lang];
-  assert.deepEqual(links,[...legacyRelated.slice(0,5),window,...legacyRelated.slice(5),healthURL(lang),replacement.href],lang);
+  const quote=quoteContracts[lang];
+  assert.deepEqual(links,[...legacyRelated.slice(0,5),window,...legacyRelated.slice(5),healthURL(lang),replacement.href,quote.href],lang);
+  assert.ok(section.includes('<a id="quote-cost-evidence-link" href="'+quote.href+'" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="quote-cost-evidence-note">'+quote.label+'</a><p id="quote-cost-evidence-note">'+quote.note+'</p>'),lang);
+  assert.equal((html.match(/\bid="quote-cost-evidence-link"/g)||[]).length,1,lang);
+  assert.equal((html.match(/\bid="quote-cost-evidence-note"/g)||[]).length,1,lang);
+  assert.equal(new URL(quote.href).search,'');
+  assert.equal(new URL(quote.href).hash,'#quote-cost-evidence-example');
   assert.ok(section.includes('<a id="replacement-visit-link" href="'+replacement.href+'" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="replacement-visit-note">'+replacement.label+'</a><p id="replacement-visit-note">'+replacement.note+'</p>'),lang);
   assert.equal((html.match(/\bid="replacement-visit-link"/g)||[]).length,1,lang);
   assert.equal((html.match(/\bid="replacement-visit-note"/g)||[]).length,1,lang);
@@ -72,6 +105,9 @@ async function check(files, chromium, launchOptions = {}) {
       const replacement=replacementContracts[lang];
       const replacementDoc=replacement.href.split('#')[0];
       const replacementVisits=[];
+      const quote=quoteContracts[lang];
+      const quoteDoc=quote.href.split('#')[0];
+      const quoteVisits=[];
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
@@ -83,6 +119,12 @@ async function check(files, chromium, launchOptions = {}) {
           replacementVisits.push(u.href);
           const checks=Array.from({length:8},(_,i)=>'<label><input type="checkbox">Fictional checklist item '+(i+1)+'</label>').join('');
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+replacementDoc+'"></head><main><section aria-labelledby="visit-checklist"><h2 id="visit-checklist" tabindex="-1">Replacement visit fixture</h2><fieldset><legend>Manual checks</legend>'+checks+'</fieldset></section></main></html>'});
+        }
+        if (u.href === quoteDoc) {
+          quoteVisits.push([route.request().method(),u.href]);
+          // Match the separately observed native section and untouched local controls.
+          const controls='<input id="country" value=""><select id="asset"><option value="0">Initial</option></select><select id="service"><option value="0">Initial</option></select><select id="window"><option value="0">Initial</option></select><select id="currency"><option value="USD">USD</option></select>'+['labor','travel','parts','tax','other'].map(id=>'<input id="'+id+'" type="number" value="0">').join('')+'<button type="button" id="calculate">Calculate</button><textarea id="brief"></textarea><button type="button" id="copy">Copy</button>';
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+quoteDoc+'"></head><main>'+controls+'<section id="quote-cost-evidence-example" tabindex="-1"><h2>Fictional unknown cost is not zero fixture</h2></section></main></html>'});
         }
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
@@ -214,6 +256,30 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
       assert.equal(await page.locator('.example p').first().innerText(),scenario);
       console.log(lang+' '+width+'px: native replacement visit checklist, immediate heading and first checkbox Tab, no checked data');
+
+      const quoteLink=page.locator('#quote-cost-evidence-link');
+      assert.equal(await quoteLink.getAttribute('href'),quote.href);
+      assert.equal(await quoteLink.getAttribute('lang'),lang);
+      assert.equal(await quoteLink.getAttribute('hreflang'),lang);
+      assert.equal(await quoteLink.getAttribute('aria-describedby'),'quote-cost-evidence-note');
+      assert.equal(await quoteLink.innerText(),quote.label);
+      assert.equal(await page.locator('#quote-cost-evidence-note').innerText(),quote.note);
+      await replacementLink.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'quote-cost-evidence-link');
+      assert.equal(await quoteLink.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(quote.href),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),quoteDoc);
+      await page.waitForFunction(()=>document.activeElement===document.querySelector('section#quote-cost-evidence-example'),undefined,{timeout:5000});
+      const fields=['country','asset','service','window','currency','labor','travel','parts','tax','other','brief'];
+      assert.deepEqual(await Promise.all(fields.map(id=>page.locator('#'+id).inputValue())),['','0','0','0','USD','0','0','0','0','0','']);
+      assert.equal(await page.locator('form,button[type=submit]').count(),0);
+      assert.deepEqual(quoteVisits,[['GET',quoteDoc]]);
+      await page.goBack();
+      assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
+      assert.equal(await page.locator('.example p').first().innerText(),scenario);
+      assert.equal(await page.locator('#quote-cost-evidence-note').innerText(),quote.note);
+      console.log(lang+' '+width+'px: native quote cost evidence, focus and unchanged default local inputs, no quote or dispatch');
 
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav:not(#example-languages) a[hreflang="'+nextLang+'"]').press('Enter');

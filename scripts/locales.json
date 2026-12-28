@@ -25,7 +25,9 @@
       "replacementVisitNote": "Use this manual checklist to review part receipt and identity, site access and written approvals. Checking items does not authorize or dispatch a visit, and this link transfers no data.",
       "quoteCostLabel": "Before confirming the visit price, review the fictional full-cost evidence example",
       "quoteCostNote": "Qualification and written availability do not establish full cost. Keep the quote provisional if travel or taxes are unconfirmed; record zero only when there is written confirmation of no separate charge. This link transfers no data and does not authorize a quote or dispatch.",
-      "coverageLabel": "Supplier checklist: confirmed coverage is not confirmed qualification"
+      "coverageLabel": "Supplier checklist: confirmed coverage is not confirmed qualification",
+      "laborQuoteLabel": "Quote Builder AI: enter documented cost totals manually",
+      "laborQuoteNote": "Fictional labor example: USD 150 covers up to two hours and one additional hour costs USD 60. A planned three-hour visit has a labor cost of USD 210, before other costs. Record this labor once in the appropriate category, not in both supplier fees and technician labor. Choose the same currency for every line; leave unconfirmed costs blank. The separate calculator does not calculate hourly packages or authorize a quote, purchase or dispatch; no visit data is transferred."
     },
     "pt-BR": {
       "exampleLanguageLabel": "Leia este exemplo em outro idioma",
@@ -52,7 +54,9 @@
       "replacementVisitNote": "Use este checklist manual para revisar o recebimento e a identificação da peça, o acesso ao local e as aprovações por escrito. Marcar itens não autoriza a visita nem mobiliza um técnico, e este link não transfere dados.",
       "quoteCostLabel": "Antes de confirmar o preço da visita, veja o exemplo fictício de evidência de custo completo",
       "quoteCostNote": "Qualificação e disponibilidade por escrito não comprovam o custo completo. Mantenha a cotação provisória se deslocamento ou impostos não estiverem confirmados; registre zero só quando houver confirmação escrita de que não haverá cobrança à parte. Este link não transfere dados nem autoriza cotação ou despacho.",
-      "coverageLabel": "Checklist de fornecedores: cobertura confirmada não comprova qualificação"
+      "coverageLabel": "Checklist de fornecedores: cobertura confirmada não comprova qualificação",
+      "laborQuoteLabel": "Quote Builder AI: informe manualmente os custos totais documentados",
+      "laborQuoteNote": "Exemplo fictício de mão de obra: USD 150 cobrem até duas horas e uma hora adicional custa USD 60. Uma visita planejada de três horas tem custo de mão de obra de USD 210, antes dos demais custos. Registre essa mão de obra uma única vez na categoria adequada, não tanto em serviços do fornecedor quanto em mão de obra técnica. Escolha a mesma moeda em todas as linhas; deixe custos não confirmados em branco. A calculadora separada não calcula pacotes de horas nem autoriza cotação, compra ou despacho; nenhum dado da visita é transferido."
     },
     "es": {
       "exampleLanguageLabel": "Lee este ejemplo en otro idioma",
@@ -79,7 +83,9 @@
       "replacementVisitNote": "Use esta lista manual para revisar la recepción y la identificación de la pieza, el acceso al sitio y las aprobaciones por escrito. Marcar elementos no autoriza la visita ni moviliza a un técnico, y este enlace no transfiere datos.",
       "quoteCostLabel": "Antes de confirmar el precio de la visita, consulte el ejemplo ficticio de evidencia del costo total",
       "quoteCostNote": "La cualificación y la disponibilidad por escrito no demuestran el costo total. Mantenga la cotización provisional si no se confirman el desplazamiento o los impuestos; registre cero solo cuando haya confirmación escrita de que no se cobrará aparte. Este enlace no transfiere datos ni autoriza una cotización o un envío de técnicos.",
-      "coverageLabel": "Lista de proveedores: la cobertura confirmada no demuestra la cualificación"
+      "coverageLabel": "Lista de proveedores: la cobertura confirmada no demuestra la cualificación",
+      "laborQuoteLabel": "Quote Builder AI: introduce manualmente los costos totales documentados",
+      "laborQuoteNote": "Ejemplo ficticio de mano de obra: USD 150 cubren hasta dos horas y una hora adicional cuesta USD 60. Una visita planificada de tres horas tiene un costo de mano de obra de USD 210, antes de otros costos. Registra esta mano de obra una sola vez en la categoría correspondiente, no tanto en servicios del proveedor como en mano de obra técnica. Elige la misma moneda para todas las líneas; deja en blanco los costos sin confirmar. La calculadora independiente no calcula paquetes de horas ni autoriza cotizaciones, compras o envíos de técnicos; no se transfieren datos de la visita."
     },
     "fr": {
       "exampleLanguageLabel": "Lire cet exemple dans une autre langue",
@@ -106,7 +112,9 @@
       "replacementVisitNote": "Utilisez cette liste manuelle pour vérifier la réception et l’identification de la pièce, l’accès au site et les autorisations écrites. Cocher des éléments n’autorise ni ne déclenche une intervention, et ce lien ne transfère aucune donnée.",
       "quoteCostLabel": "Avant de confirmer le prix de l’intervention, consultez l’exemple fictif de justificatifs du coût complet",
       "quoteCostNote": "La qualification et la disponibilité écrite ne prouvent pas le coût complet. Gardez le devis provisoire si le déplacement ou les taxes ne sont pas confirmés ; indiquez zéro uniquement si l’absence de facturation distincte est confirmée par écrit. Ce lien ne transfère aucune donnée et n’autorise ni devis ni intervention.",
-      "coverageLabel": "Liste de contrôle fournisseur : une zone couverte ne prouve pas la qualification"
+      "coverageLabel": "Liste de contrôle fournisseur : une zone couverte ne prouve pas la qualification",
+      "laborQuoteLabel": "Quote Builder AI : saisir manuellement les coûts totaux documentés",
+      "laborQuoteNote": "Exemple fictif de main-d’œuvre : 150 USD couvrent jusqu’à deux heures et une heure supplémentaire coûte 60 USD. Une intervention prévue de trois heures a un coût de main-d’œuvre de 210 USD, avant les autres coûts. Enregistrez cette main-d’œuvre une seule fois dans la catégorie appropriée, et non à la fois dans les services du fournisseur et la main-d’œuvre technique. Choisissez la même devise pour toutes les lignes ; laissez vides les coûts non confirmés. Le calculateur distinct ne calcule pas les forfaits horaires et n’autorise ni devis, ni achat, ni intervention ; aucune donnée de visite n’est transférée."
     },
     "de": {
       "exampleLanguageLabel": "Dieses Beispiel in einer anderen Sprache lesen",
@@ -133,7 +141,9 @@
       "replacementVisitNote": "Nutzen Sie diese manuelle Checkliste, um den Erhalt und die Identifizierung des Teils, den Standortzugang und schriftliche Freigaben zu prüfen. Das Abhaken genehmigt oder veranlasst keinen Einsatz, und dieser Link überträgt keine Daten.",
       "quoteCostLabel": "Vor der Preisbestätigung das fiktive Beispiel für den Nachweis der Gesamtkosten prüfen",
       "quoteCostNote": "Qualifikation und schriftlich bestätigte Verfügbarkeit belegen nicht die Gesamtkosten. Lassen Sie das Angebot vorläufig, wenn Anfahrt oder Steuern unbestätigt sind; tragen Sie null nur bei schriftlicher Bestätigung ein, dass keine gesonderte Berechnung erfolgt. Dieser Link überträgt keine Daten und genehmigt weder ein Angebot noch einen Einsatz.",
-      "coverageLabel": "Lieferantencheckliste: Ein bestätigtes Einsatzgebiet belegt keine Qualifikation"
+      "coverageLabel": "Lieferantencheckliste: Ein bestätigtes Einsatzgebiet belegt keine Qualifikation",
+      "laborQuoteLabel": "Quote Builder AI: dokumentierte Kostensummen manuell eingeben",
+      "laborQuoteNote": "Fiktives Arbeitskostenbeispiel: 150 USD decken bis zu zwei Stunden ab, eine weitere Stunde kostet 60 USD. Ein geplanter dreistündiger Einsatz hat Arbeitskosten von 210 USD vor weiteren Kosten. Erfassen Sie diese Arbeitskosten einmal in der passenden Kategorie, nicht sowohl in Lieferantengebühren als auch in Technikerarbeitskosten. Wählen Sie dieselbe Währung für alle Zeilen; lassen Sie unbestätigte Kosten leer. Der separate Rechner berechnet keine Stundenpakete und genehmigt weder Angebot, Einkauf noch Einsatz; es werden keine Besuchsdaten übertragen."
     }
   },
   "links": [
@@ -150,8 +160,8 @@
       "Technician Route AI"
     ],
     [
-      "https://zion-support.github.io/field-service-quote-engine/",
-      "Field Service Quote Engine"
+      "https://ziontechgroup.com/quote-builder-ai/",
+      "Manual cost totals"
     ],
     [
       "https://zion-support.github.io/onsite-work-order-copilot/",

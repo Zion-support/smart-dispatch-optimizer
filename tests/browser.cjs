@@ -3,7 +3,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const healthLabels={"en":"Review your IT support","pt-BR":"Avalie o suporte de TI","es":"Evalúa el soporte de TI","fr":"Évaluer le support informatique","de":"IT-Support prüfen"};
 const healthURL=lang=>'https://ziontechgroup.com/managed-it-health-check/'+(lang==='pt-BR'?'':lang+'/');
-const legacyRelated=['https://zion-support.github.io/field-tech-marketplace/','https://zion-support.github.io/technician-route-ai/','https://zion-support.github.io/field-service-quote-engine/','https://zion-support.github.io/onsite-work-order-copilot/','https://zion-support.github.io/escalation-sentinel/','https://zion-support.github.io/incident-runbook-ai/'];
+const legacyRelated=['https://zion-support.github.io/field-tech-marketplace/','https://zion-support.github.io/technician-route-ai/','https://zion-support.github.io/onsite-work-order-copilot/','https://zion-support.github.io/escalation-sentinel/','https://zion-support.github.io/incident-runbook-ai/'];
 const coverageLabels={"en":"Supplier checklist: confirmed coverage is not confirmed qualification","pt-BR":"Checklist de fornecedores: cobertura confirmada não comprova qualificação","es":"Lista de proveedores: la cobertura confirmada no demuestra la cualificación","fr":"Liste de contrôle fournisseur : une zone couverte ne prouve pas la qualification","de":"Lieferantencheckliste: Ein bestätigtes Einsatzgebiet belegt keine Qualifikation"};
 const coverageURL=lang=>'https://ziontechgroup.com/vendor-onboarding-copilot/'+(lang==='en'?'':'index-'+lang.toLowerCase()+'.html')+'#onboarding-example';
 const replacementContracts={
@@ -60,6 +60,40 @@ const quoteContracts={
     "note": "Qualifikation und schriftlich bestätigte Verfügbarkeit belegen nicht die Gesamtkosten. Lassen Sie das Angebot vorläufig, wenn Anfahrt oder Steuern unbestätigt sind; tragen Sie null nur bei schriftlicher Bestätigung ein, dass keine gesonderte Berechnung erfolgt. Dieser Link überträgt keine Daten und genehmigt weder ein Angebot noch einen Einsatz."
   }
 };
+const laborContracts={
+  "en": [
+    "Quote Builder AI: enter documented cost totals manually",
+    "Fictional labor example: USD 150 covers up to two hours and one additional hour costs USD 60. A planned three-hour visit has a labor cost of USD 210, before other costs. Record this labor once in the appropriate category, not in both supplier fees and technician labor. Choose the same currency for every line; leave unconfirmed costs blank. The separate calculator does not calculate hourly packages or authorize a quote, purchase or dispatch; no visit data is transferred."
+  ],
+  "pt-BR": [
+    "Quote Builder AI: informe manualmente os custos totais documentados",
+    "Exemplo fictício de mão de obra: USD 150 cobrem até duas horas e uma hora adicional custa USD 60. Uma visita planejada de três horas tem custo de mão de obra de USD 210, antes dos demais custos. Registre essa mão de obra uma única vez na categoria adequada, não tanto em serviços do fornecedor quanto em mão de obra técnica. Escolha a mesma moeda em todas as linhas; deixe custos não confirmados em branco. A calculadora separada não calcula pacotes de horas nem autoriza cotação, compra ou despacho; nenhum dado da visita é transferido."
+  ],
+  "es": [
+    "Quote Builder AI: introduce manualmente los costos totales documentados",
+    "Ejemplo ficticio de mano de obra: USD 150 cubren hasta dos horas y una hora adicional cuesta USD 60. Una visita planificada de tres horas tiene un costo de mano de obra de USD 210, antes de otros costos. Registra esta mano de obra una sola vez en la categoría correspondiente, no tanto en servicios del proveedor como en mano de obra técnica. Elige la misma moneda para todas las líneas; deja en blanco los costos sin confirmar. La calculadora independiente no calcula paquetes de horas ni autoriza cotizaciones, compras o envíos de técnicos; no se transfieren datos de la visita."
+  ],
+  "fr": [
+    "Quote Builder AI : saisir manuellement les coûts totaux documentés",
+    "Exemple fictif de main-d’œuvre : 150 USD couvrent jusqu’à deux heures et une heure supplémentaire coûte 60 USD. Une intervention prévue de trois heures a un coût de main-d’œuvre de 210 USD, avant les autres coûts. Enregistrez cette main-d’œuvre une seule fois dans la catégorie appropriée, et non à la fois dans les services du fournisseur et la main-d’œuvre technique. Choisissez la même devise pour toutes les lignes ; laissez vides les coûts non confirmés. Le calculateur distinct ne calcule pas les forfaits horaires et n’autorise ni devis, ni achat, ni intervention ; aucune donnée de visite n’est transférée."
+  ],
+  "de": [
+    "Quote Builder AI: dokumentierte Kostensummen manuell eingeben",
+    "Fiktives Arbeitskostenbeispiel: 150 USD decken bis zu zwei Stunden ab, eine weitere Stunde kostet 60 USD. Ein geplanter dreistündiger Einsatz hat Arbeitskosten von 210 USD vor weiteren Kosten. Erfassen Sie diese Arbeitskosten einmal in der passenden Kategorie, nicht sowohl in Lieferantengebühren als auch in Technikerarbeitskosten. Wählen Sie dieselbe Währung für alle Zeilen; lassen Sie unbestätigte Kosten leer. Der separate Rechner berechnet keine Stundenpakete und genehmigt weder Angebot, Einkauf noch Einsatz; es werden keine Besuchsdaten übertragen."
+  ]
+};
+const laborURL=lang=>'https://ziontechgroup.com/quote-builder-ai/'+(lang==='en'?'':(lang==='pt-BR'?'pt':lang)+'/')+'#calculator';
+function checkLabor(files){
+ for(const [lang,[label,note]] of Object.entries(laborContracts)){
+  const name=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html',html=files[name];
+  assert.ok(!html.includes('https://zion-support.github.io/field-service-quote-engine/'),lang);
+  const section=html.split('<nav id="example-languages"')[1].split('</nav>')[1].split('</section>')[0];
+  assert.deepEqual([...section.matchAll(/<a id="labor-quote-link" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)" aria-describedby="([^"]+)">([^<]+)<\/a>/g)].map(m=>m.slice(1)),[[laborURL(lang),lang,lang,'labor-quote-note',label]],lang);
+  assert.ok(section.includes('<p id="labor-quote-note">'+note+'</p>'),lang);
+  assert.equal((html.match(/<a\b/g)||[]).length,26,lang);
+ }
+ assert.equal(150+60*(3-2),210);
+}
 function checkHealth(files) {
  for(const [lang,label] of Object.entries(healthLabels)){
   const name=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
@@ -72,7 +106,7 @@ function checkHealth(files) {
   const window='https://ziontechgroup.com/dispatch-window-optimizer/'+(lang==='en'?'':name)+'#window-estimate';
   const replacement=replacementContracts[lang];
   const quote=quoteContracts[lang];
-  assert.deepEqual(links,[legacyRelated[0],coverageURL(lang),...legacyRelated.slice(1,4),window,...legacyRelated.slice(4),healthURL(lang),replacement.href,quote.href],lang);
+  assert.deepEqual(links,[legacyRelated[0],coverageURL(lang),legacyRelated[1],laborURL(lang),legacyRelated[2],window,...legacyRelated.slice(3),healthURL(lang),replacement.href,quote.href],lang);
   assert.deepEqual([...section.matchAll(/<a id="coverage-qualification-link" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)].map(([,href,own,dest,text])=>[href,own,dest,text]),[[coverageURL(lang),lang,lang,coverageLabels[lang]]],lang);
   assert.ok(!section.includes('geo-coverage-finder'),lang);
   assert.ok(section.includes('<a id="quote-cost-evidence-link" href="'+quote.href+'" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="quote-cost-evidence-note">'+quote.label+'</a><p id="quote-cost-evidence-note">'+quote.note+'</p>'),lang);
@@ -115,6 +149,8 @@ async function check(files, chromium, launchOptions = {}) {
       const quote=quoteContracts[lang];
       const quoteDoc=quote.href.split('#')[0];
       const quoteVisits=[];
+      const laborTarget=laborURL(lang),laborDoc=laborTarget.split('#')[0],laborVisits=[];
+      const defaultCurrency=({'en':'USD','pt-BR':'BRL','es':'USD','fr':'EUR','de':'EUR'})[lang];
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
@@ -136,6 +172,11 @@ async function check(files, chromium, launchOptions = {}) {
           // Match the separately observed native section and untouched local controls.
           const controls='<input id="country" value=""><select id="asset"><option value="0">Initial</option></select><select id="service"><option value="0">Initial</option></select><select id="window"><option value="0">Initial</option></select><select id="currency"><option value="USD">USD</option></select>'+['labor','travel','parts','tax','other'].map(id=>'<input id="'+id+'" type="number" value="0">').join('')+'<button type="button" id="calculate">Calculate</button><textarea id="brief"></textarea><button type="button" id="copy">Copy</button>';
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+quoteDoc+'"></head><main>'+controls+'<section id="quote-cost-evidence-example" tabindex="-1"><h2>Fictional unknown cost is not zero fixture</h2></section></main></html>'});
+        }
+        if(u.href===laborDoc&&route.request().postData()===null){
+          laborVisits.push([route.request().method(),u.href,route.request().postData()]);
+          const fields=['supplier','labor','equipment','tax','travel','freight','import','other'].map(id=>'<input type="text" id="'+id+'" value="">').join('');
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="calculator" tabindex="-1"><form id="quote-form" novalidate>'+fields+'<input type="text" id="markup" value="40"><select><option>'+defaultCurrency+'</option></select><input type="checkbox" id="reviewed"></form><div id="result" hidden></div></section></main></html>'});
         }
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
@@ -312,6 +353,31 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('main > section:last-of-type ul a').count(),11);
       console.log(lang+' '+width+'px: native coverage/qualification checklist, Back and no operational action');
 
+      const labor=page.locator('#labor-quote-link');
+      assert.equal(await labor.getAttribute('href'),laborTarget);
+      assert.equal(await labor.getAttribute('lang'),lang);
+      assert.equal(await labor.getAttribute('hreflang'),lang);
+      assert.equal(await labor.getAttribute('aria-describedby'),'labor-quote-note');
+      assert.equal(await labor.innerText(),laborContracts[lang][0]);
+      assert.equal(await page.locator('#labor-quote-note').innerText(),laborContracts[lang][1]);
+      await labor.locator('xpath=../preceding-sibling::li[1]/a').press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'labor-quote-link');
+      assert.equal(await labor.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(laborTarget),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.waitForFunction(()=>document.activeElement?.id==='calculator');
+      const costFields=['supplier','labor','equipment','tax','travel','freight','import','other'];
+      assert.deepEqual(await Promise.all(costFields.map(id=>page.locator('#'+id).inputValue())),Array(8).fill(''));
+      assert.equal(await page.locator('#markup').inputValue(),'40');
+      assert.equal(await page.locator('select').inputValue(),defaultCurrency);
+      assert.equal(await page.locator('#reviewed').isChecked(),false);
+      assert.equal(await page.locator('#result').isVisible(),false);
+      assert.deepEqual(laborVisits,[['GET',laborDoc,null]]);
+      await page.goBack();
+      assert.equal(page.url(),dispatch);
+      assert.equal(await page.locator('.example p').first().innerText(),scenario);
+      assert.equal(await page.locator('form,input,select,textarea,button,script,iframe').count(),0);
+      console.log(lang+' '+width+'px: native manual cost totals, GET only, blank costs and Back');
       const [nextLang,nextSuffix] = entries[(entries.findIndex(x=>x[0]===lang)+1)%entries.length];
       await page.locator('nav:not(#example-languages) a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
@@ -358,6 +424,11 @@ async function check(files, chromium, launchOptions = {}) {
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
 checkHealth(files);
+checkLabor(files);
+assert.throws(()=>checkLabor({...files,'index-pt-br.html':files['index-pt-br.html'].replace(laborURL('pt-BR'),laborURL('en'))}));
+assert.throws(()=>checkLabor({...files,'index.html':files['index.html'].replace('USD 210','USD 450')}));
+assert.throws(()=>checkLabor({...files,'index-de.html':files['index-de.html'].replace('aria-describedby="labor-quote-note"','aria-describedby="missing"')}));
+console.log('Five native manual labor quote contracts and three mutants rejected');
 assert.throws(()=>checkHealth({...files,'index-pt-br.html':files['index-pt-br.html'].replace(coverageURL('pt-BR'),coverageURL('en'))}));
 assert.throws(()=>checkHealth({...files,'index-pt-br.html':files['index-pt-br.html'].replace(coverageLabels['pt-BR'],'Mapa de cobertura em tempo real')}));
 assert.throws(()=>checkHealth({...files,'index-pt-br.html':files['index-pt-br.html'].replace(coverageURL('pt-BR'),'https://zion-support.github.io/geo-coverage-finder/')}));

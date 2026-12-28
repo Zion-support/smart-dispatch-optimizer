@@ -24,7 +24,8 @@
       "replacementVisitLabel": "For a replacement-part visit, review the separate readiness checklist",
       "replacementVisitNote": "Use this manual checklist to review part receipt and identity, site access and written approvals. Checking items does not authorize or dispatch a visit, and this link transfers no data.",
       "quoteCostLabel": "Before confirming the visit price, review the fictional full-cost evidence example",
-      "quoteCostNote": "Qualification and written availability do not establish full cost. Keep the quote provisional if travel or taxes are unconfirmed; record zero only when there is written confirmation of no separate charge. This link transfers no data and does not authorize a quote or dispatch."
+      "quoteCostNote": "Qualification and written availability do not establish full cost. Keep the quote provisional if travel or taxes are unconfirmed; record zero only when there is written confirmation of no separate charge. This link transfers no data and does not authorize a quote or dispatch.",
+      "coverageLabel": "Supplier checklist: confirmed coverage is not confirmed qualification"
     },
     "pt-BR": {
       "exampleLanguageLabel": "Leia este exemplo em outro idioma",
@@ -50,7 +51,8 @@
       "replacementVisitLabel": "Para uma visita de substituição de peça, confira o checklist específico de preparação",
       "replacementVisitNote": "Use este checklist manual para revisar o recebimento e a identificação da peça, o acesso ao local e as aprovações por escrito. Marcar itens não autoriza a visita nem mobiliza um técnico, e este link não transfere dados.",
       "quoteCostLabel": "Antes de confirmar o preço da visita, veja o exemplo fictício de evidência de custo completo",
-      "quoteCostNote": "Qualificação e disponibilidade por escrito não comprovam o custo completo. Mantenha a cotação provisória se deslocamento ou impostos não estiverem confirmados; registre zero só quando houver confirmação escrita de que não haverá cobrança à parte. Este link não transfere dados nem autoriza cotação ou despacho."
+      "quoteCostNote": "Qualificação e disponibilidade por escrito não comprovam o custo completo. Mantenha a cotação provisória se deslocamento ou impostos não estiverem confirmados; registre zero só quando houver confirmação escrita de que não haverá cobrança à parte. Este link não transfere dados nem autoriza cotação ou despacho.",
+      "coverageLabel": "Checklist de fornecedores: cobertura confirmada não comprova qualificação"
     },
     "es": {
       "exampleLanguageLabel": "Lee este ejemplo en otro idioma",
@@ -76,7 +78,8 @@
       "replacementVisitLabel": "Para una visita de sustitución de pieza, consulte la lista específica de preparación",
       "replacementVisitNote": "Use esta lista manual para revisar la recepción y la identificación de la pieza, el acceso al sitio y las aprobaciones por escrito. Marcar elementos no autoriza la visita ni moviliza a un técnico, y este enlace no transfiere datos.",
       "quoteCostLabel": "Antes de confirmar el precio de la visita, consulte el ejemplo ficticio de evidencia del costo total",
-      "quoteCostNote": "La cualificación y la disponibilidad por escrito no demuestran el costo total. Mantenga la cotización provisional si no se confirman el desplazamiento o los impuestos; registre cero solo cuando haya confirmación escrita de que no se cobrará aparte. Este enlace no transfiere datos ni autoriza una cotización o un envío de técnicos."
+      "quoteCostNote": "La cualificación y la disponibilidad por escrito no demuestran el costo total. Mantenga la cotización provisional si no se confirman el desplazamiento o los impuestos; registre cero solo cuando haya confirmación escrita de que no se cobrará aparte. Este enlace no transfiere datos ni autoriza una cotización o un envío de técnicos.",
+      "coverageLabel": "Lista de proveedores: la cobertura confirmada no demuestra la cualificación"
     },
     "fr": {
       "exampleLanguageLabel": "Lire cet exemple dans une autre langue",
@@ -102,7 +105,8 @@
       "replacementVisitLabel": "Pour une visite de remplacement de pièce, consultez la liste de préparation dédiée",
       "replacementVisitNote": "Utilisez cette liste manuelle pour vérifier la réception et l’identification de la pièce, l’accès au site et les autorisations écrites. Cocher des éléments n’autorise ni ne déclenche une intervention, et ce lien ne transfère aucune donnée.",
       "quoteCostLabel": "Avant de confirmer le prix de l’intervention, consultez l’exemple fictif de justificatifs du coût complet",
-      "quoteCostNote": "La qualification et la disponibilité écrite ne prouvent pas le coût complet. Gardez le devis provisoire si le déplacement ou les taxes ne sont pas confirmés ; indiquez zéro uniquement si l’absence de facturation distincte est confirmée par écrit. Ce lien ne transfère aucune donnée et n’autorise ni devis ni intervention."
+      "quoteCostNote": "La qualification et la disponibilité écrite ne prouvent pas le coût complet. Gardez le devis provisoire si le déplacement ou les taxes ne sont pas confirmés ; indiquez zéro uniquement si l’absence de facturation distincte est confirmée par écrit. Ce lien ne transfère aucune donnée et n’autorise ni devis ni intervention.",
+      "coverageLabel": "Liste de contrôle fournisseur : une zone couverte ne prouve pas la qualification"
     },
     "de": {
       "exampleLanguageLabel": "Dieses Beispiel in einer anderen Sprache lesen",
@@ -128,7 +132,8 @@
       "replacementVisitLabel": "Checkliste zur Vorbereitung eines Ersatzteilaustauschs vor Ort ansehen",
       "replacementVisitNote": "Nutzen Sie diese manuelle Checkliste, um den Erhalt und die Identifizierung des Teils, den Standortzugang und schriftliche Freigaben zu prüfen. Das Abhaken genehmigt oder veranlasst keinen Einsatz, und dieser Link überträgt keine Daten.",
       "quoteCostLabel": "Vor der Preisbestätigung das fiktive Beispiel für den Nachweis der Gesamtkosten prüfen",
-      "quoteCostNote": "Qualifikation und schriftlich bestätigte Verfügbarkeit belegen nicht die Gesamtkosten. Lassen Sie das Angebot vorläufig, wenn Anfahrt oder Steuern unbestätigt sind; tragen Sie null nur bei schriftlicher Bestätigung ein, dass keine gesonderte Berechnung erfolgt. Dieser Link überträgt keine Daten und genehmigt weder ein Angebot noch einen Einsatz."
+      "quoteCostNote": "Qualifikation und schriftlich bestätigte Verfügbarkeit belegen nicht die Gesamtkosten. Lassen Sie das Angebot vorläufig, wenn Anfahrt oder Steuern unbestätigt sind; tragen Sie null nur bei schriftlicher Bestätigung ein, dass keine gesonderte Berechnung erfolgt. Dieser Link überträgt keine Daten und genehmigt weder ein Angebot noch einen Einsatz.",
+      "coverageLabel": "Lieferantencheckliste: Ein bestätigtes Einsatzgebiet belegt keine Qualifikation"
     }
   },
   "links": [
@@ -137,8 +142,8 @@
       "Field Tech Marketplace"
     ],
     [
-      "https://zion-support.github.io/geo-coverage-finder/",
-      "Geo Coverage Finder"
+      "https://ziontechgroup.com/vendor-onboarding-copilot/",
+      "Supplier coverage and qualification guide"
     ],
     [
       "https://zion-support.github.io/technician-route-ai/",

@@ -20,6 +20,8 @@ function render(lang, loc) {
     '<li><a href="./' + slug(x) + '#dispatch-example" lang="' + l + '" hreflang="' + l + '">' + escape(x.language) + '</a></li>');
   const related = data.links.map(([url,label]) => url === 'https://zion-support.github.io/dispatch-window-optimizer/'
     ? '<li><a id="dispatch-window-link" href="' + host + '/dispatch-window-optimizer/' + slug(loc) + '#window-estimate" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.windowLabel) + '</a></li>'
+    : url === 'https://ziontechgroup.com/vendor-onboarding-copilot/'
+    ? '<li><a id="coverage-qualification-link" href="' + url + slug(loc) + '#onboarding-example" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.coverageLabel) + '</a></li>'
     : url === 'https://ziontechgroup.com/managed-it-health-check/'
     ? '<li><a id="managed-it-health-link" href="' + url + (lang === 'pt-BR' ? '' : lang + '/') + '" lang="' + lang + '" hreflang="' + lang + '">' + escape(loc.healthLabel) + '</a></li>'
     : '<li><a href="' + url + '" lang="en">' + escape(label) + '</a></li>');

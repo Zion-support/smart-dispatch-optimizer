@@ -43,6 +43,7 @@ function render(lang, loc) {
     '<h2 id="example-languages-label">' + escape(loc.exampleLanguageLabel) + '</h2>', '<ul>', ...exampleNav, '</ul>', '</nav>',
     '<section><h2>' + resources + '</h2><ul>', ...related,
     '<li><a id="replacement-visit-link" href="' + host + '/zion-ai-site-survey-planner/' + slug(loc) + '#visit-checklist" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="replacement-visit-note">' + escape(loc.replacementVisitLabel) + '</a><p id="replacement-visit-note">' + escape(loc.replacementVisitNote) + '</p></li>',
+    '<li><a id="quote-cost-evidence-link" href="' + network + 'field-quote-readiness-2026' + (loc.route ? '-' + loc.route : '') + '.html#quote-cost-evidence-example" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="quote-cost-evidence-note">' + escape(loc.quoteCostLabel) + '</a><p id="quote-cost-evidence-note">' + escape(loc.quoteCostNote) + '</p></li>',
     '</ul></section>', '</main>',
     '<footer><a href="' + source + '">' + sourceLabel + '</a> · © 2026 Zion Tech Group</footer>',
     '</body>', '</html>', '',
